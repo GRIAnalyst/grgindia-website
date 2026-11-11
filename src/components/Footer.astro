@@ -200,13 +200,16 @@ const year = new Date().getFullYear();
       <!-- Mobile / tablet (below md): 2 columns, each holding a whole number
            of categories (never split mid-category). Same gap-y-12 between
            groups / gap-y-3 within a group as before — the "group" is now a
-           category instead of a fixed chunk of 4. No visible headers, just
-           the keywords. Desktop is untouched (separate block below). -->
+           category instead of a fixed chunk of 4. Category headings are now
+           shown here too, matching desktop. -->
       <div class="mt-4 grid grid-cols-2 gap-x-10 md:hidden">
         {mobileKeywordColumns.map((categories) => (
           <div class="flex flex-col gap-y-12">
             {categories.map((category) => (
               <div class="flex flex-col gap-y-3">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-300">
+                  {category.title}
+                </h4>
                 {category.items.map((item) => (
                   <div class="text-sm leading-snug">
                     {item.href ? (
@@ -224,23 +227,39 @@ const year = new Date().getFullYear();
         ))}
       </div>
 
-      <!-- Desktop (md and up): 5 columns, one category per column, no
-           visible headers — just the keywords. -->
-      <div class="hidden md:grid md:grid-cols-5 md:mt-8 gap-8">
+      <!-- Desktop (md and up): 5 columns, one category per column, each now
+           with its heading shown. The titles already existed in
+           keywordCategories and were never rendered, so twenty links sat
+           under one heading with no grouping.
+
+           The alignment fix is grid-rows-subgrid. Previously each column was
+           its own <ul>, so a label that wrapped to two lines pushed that
+           column's later items down while the other columns stayed put, and
+           row three sat at a different height in every column. Twelve of the
+           twenty labels wrap at this width, so the effect was everywhere.
+
+           With subgrid, every column shares the parent's row tracks: the
+           heading sits on row 1 in all five columns and item n sits on row
+           n+1 in all five, whatever wraps. Each row is as tall as its tallest
+           cell, so wrapping no longer desynchronises anything. -->
+      <div class="hidden md:mt-8 md:grid md:grid-cols-5 md:grid-rows-[auto_repeat(4,auto)] gap-x-8 gap-y-3">
         {keywordCategories.map((category) => (
-          <ul class="space-y-2">
+          <div class="row-span-5 grid grid-rows-subgrid gap-y-3">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-300">
+              {category.title}
+            </h4>
             {category.items.map((item) => (
-              <li>
+              <div class="text-sm leading-snug">
                 {item.href ? (
-                  <a href={item.href} class="text-sm text-gray-400 hover:text-white transition-colors">
+                  <a href={item.href} class="text-gray-400 hover:text-white transition-colors">
                     {item.label}
                   </a>
                 ) : (
-                  <span class="text-sm text-gray-500">{item.label}</span>
+                  <span class="text-gray-500">{item.label}</span>
                 )}
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         ))}
       </div>
     </div>
