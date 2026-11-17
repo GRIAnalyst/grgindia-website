@@ -8,13 +8,33 @@ const navLinks = [
     ],
   },
   {
+    // The only dropdown with sub-menus. `groups` is read instead of
+    // `children` where it exists, so Products, Resources and Company keep
+    // their flat lists untouched.
+    //
+    // The two program pages had no link anywhere in the site navigation
+    // after the footer keyword block was removed, leaving them reachable
+    // only through the sitemap.
     label: 'Solutions',
-    children: [
-      { label: 'Retail', href: '/retail/' },
-      { label: 'Auto', href: '/auto/' },
-      { label: 'Manufacturing', href: '/manufacturing/' },
-      { label: 'Solar', href: '/solar/' },
-      { label: 'IT Services', href: '/it-services/' },
+    groups: [
+      {
+        // Plural, matching the Industries column in the footer.
+        label: 'Industries',
+        children: [
+          { label: 'Retail', href: '/retail/' },
+          { label: 'Auto', href: '/auto/' },
+          { label: 'Manufacturing', href: '/manufacturing/' },
+          { label: 'Solar', href: '/solar/' },
+          { label: 'IT Services', href: '/it-services/' },
+        ],
+      },
+      {
+        label: 'Programs',
+        children: [
+          { label: 'Channel Loyalty Program', href: '/channel-loyalty-program/' },
+          { label: 'Electrician Loyalty Program', href: '/electrician-loyalty-program/' },
+        ],
+      },
     ],
   },
   {
@@ -67,14 +87,54 @@ const navLinks = [
             </button>
             <div class="absolute left-0 top-full pt-1 hidden group-hover:block group-focus-within:block">
               <div class="bg-white border border-gray-200 rounded-lg shadow-lg py-2 min-w-[180px]">
-                {link.children.map((child) => (
-                  <a
-                    href={child.href}
-                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900"
-                  >
-                    {child.label}
-                  </a>
-                ))}
+                {/* Sub-menus. Each group is a row that opens its own panel to
+                    the right on hover or keyboard focus.
+
+                    group-hover/sub and group-focus-within/sub, rather than a
+                    plain :hover, so the panel also opens when a keyboard user
+                    tabs into it. Without focus-within the sub-menu would be
+                    unreachable without a mouse.
+
+                    The sub-panel starts at top-0 and overlaps the parent by
+                    4px (-ml-1 on the padding wrapper) so the pointer never
+                    crosses a gap on its way across. That gap is the usual
+                    reason nested menus feel broken. */}
+                {link.groups
+                  ? link.groups.map((group) => (
+                      <div class="group/sub relative">
+                        <button
+                          type="button"
+                          aria-haspopup="true"
+                          aria-expanded="false"
+                          class="nav-sub-btn flex w-full items-center justify-between gap-6 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900"
+                        >
+                          {group.label}
+                          <svg class="h-3.5 w-3.5 shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                          </svg>
+                        </button>
+                        <div class="absolute left-full top-0 hidden pl-1 group-hover/sub:block group-focus-within/sub:block">
+                          <div class="min-w-[200px] rounded-lg border border-gray-200 bg-white py-2 shadow-lg">
+                            {group.children.map((child) => (
+                              <a
+                                href={child.href}
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900"
+                              >
+                                {child.label}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  : link.children.map((child) => (
+                      <a
+                        href={child.href}
+                        class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-gray-900"
+                      >
+                        {child.label}
+                      </a>
+                    ))}
               </div>
             </div>
           </div>
@@ -123,11 +183,36 @@ const navLinks = [
             </svg>
           </button>
           <div class="mobile-dropdown-content hidden pl-4 pb-2 space-y-1">
-            {link.children.map((child) => (
-              <a href={child.href} class="block py-1.5 text-sm text-gray-600 hover:text-gray-900">
-                {child.label}
-              </a>
-            ))}
+            {/* Nested accordion rather than a hover flyout: there is no hover
+                on touch, so the sub-menus have to be tappable. Reuses the
+                same mobile-dropdown-btn class, so the existing toggle script
+                drives these too with no extra JavaScript. */}
+            {link.groups
+              ? link.groups.map((group) => (
+                  <div class="mobile-dropdown">
+                    <button
+                      class="mobile-dropdown-btn flex w-full items-center justify-between py-2 text-sm font-medium text-gray-600"
+                      aria-expanded="false"
+                    >
+                      {group.label}
+                      <svg class="h-4 w-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    <div class="mobile-dropdown-content hidden space-y-1 pb-1 pl-4">
+                      {group.children.map((child) => (
+                        <a href={child.href} class="block py-1.5 text-sm text-gray-600 hover:text-gray-900">
+                          {child.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              : link.children.map((child) => (
+                  <a href={child.href} class="block py-1.5 text-sm text-gray-600 hover:text-gray-900">
+                    {child.label}
+                  </a>
+                ))}
           </div>
         </div>
       ))}
@@ -164,12 +249,29 @@ const navLinks = [
   });
 
   document.querySelectorAll('.mobile-dropdown-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      // stopPropagation so tapping a nested sub-menu button does not also
+      // toggle the parent accordion shut underneath it.
+      e.stopPropagation();
       const content = btn.nextElementSibling;
       const arrow = btn.querySelector('svg');
       const nowOpen = content?.classList.toggle('hidden') === false;
       arrow?.classList.toggle('rotate-180');
       btn.setAttribute('aria-expanded', String(nowOpen));
+    });
+  });
+
+  // Desktop sub-menus: visibility is CSS-driven (hover + focus-within), same
+  // as the top-level dropdowns. This only mirrors the state into
+  // aria-expanded so the button announces itself correctly.
+  document.querySelectorAll('.group\\/sub').forEach((sub) => {
+    const btn = sub.querySelector('.nav-sub-btn');
+    const set = (v) => btn?.setAttribute('aria-expanded', String(v));
+    sub.addEventListener('mouseenter', () => set(true));
+    sub.addEventListener('mouseleave', () => set(false));
+    sub.addEventListener('focusin', () => set(true));
+    sub.addEventListener('focusout', () => {
+      if (!sub.contains(document.activeElement)) set(false);
     });
   });
 
