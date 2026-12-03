@@ -4,6 +4,13 @@ import { getCollection } from 'astro:content';
 
 // Ordered by: buyer-intent + high engagement first, then proven traffic, then topical relevance
 const MANUAL_ORDER = [
+  // Tier 0: Most recent posts, newest first
+  'channel-loyalty-program-failing-at-the-second-purchase',                  // 2026-12-03
+  'electrician-has-five-loyalty-apps-which-one-does-he-open',                // 2026-10-15
+  'your-qr-code-is-working-your-loyalty-program-may-not-be',                 // 2026-10-13
+  'youre-tracking-sales-in-your-competitor-is-building-a-customer-database', // 2026-08-19
+  'your-scheme-is-designed-for-a-dealer-who-checks-email-most-of-yours-dont', // 2026-08-11
+
   // Tier 1: High engagement (40-130s) — readers who stay are your buyers
   '5-ideas-to-improve-the-sales-motivation-of-your-retail-employees',       // 92s engagement
   '5-motivational-emails-for-the-sales-team',                                // 49s engagement, 188 views

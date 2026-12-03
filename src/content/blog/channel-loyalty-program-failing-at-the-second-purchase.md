@@ -65,7 +65,7 @@ The same invoice claimed twice. A code scanned by someone who never fitted the p
 
 The direct cost is the leakage. The indirect cost is worse. Honest partners watch people who sell less earn more, conclude the program is a lottery, and disengage. Fairness is the thing holding a loyalty program together, and it is invisible until it breaks.
 
-This is why verification has to sit in the design rather than in a year-end audit. Unique codes that can be claimed once. Codes on the carton tied to the codes on the units inside it, so a claim against a package nobody opened fails. Claim records tied to a verified identity with KYC, so payouts, TDS and GST documentation hold up when your finance team or a tax officer asks.
+This is why [verification has to sit in the design](/understanding-the-claims-process-in-channel-incentive-programs/) rather than in a year-end audit. Unique codes that can be claimed once. Codes on the carton tied to the codes on the units inside it, so a claim against a package nobody opened fails. Claim records tied to a verified identity with KYC, so payouts, TDS and GST documentation hold up when your finance team or a tax officer asks.
 
 ## 6. The scheme was written in 2023 and nobody has touched it since
 
@@ -94,6 +94,6 @@ If four or more answers are weak, the issue is not partner apathy. It is design.
 
 The brands whose channel programs keep producing repeat sales treat them as running operations rather than annual announcements. Rules are configured rather than circulated. Claims are verified as they arrive rather than reconciled in March. Partners see their own numbers. The structure gets adjusted every quarter against what the data showed.
 
-None of this is exotic. It is mostly a question of whether the program is being administered by a platform and a team that runs it daily, or by a spreadsheet owned by somebody who already has a full-time job.
+None of this is exotic. It is mostly a question of whether the program is being administered by a [channel loyalty platform](/channel-loyalty-program/) and a team that runs it daily, or by a spreadsheet owned by somebody who already has a full-time job.
 
 If two or three of the six failures above described your program, the next step is a diagnostic rather than a redesign. Send us your current structure and your last four quarters of claim data, and we will show you where the budget is going and which of these is costing you the most. [Request a walkthrough](/book-a-demo/).
