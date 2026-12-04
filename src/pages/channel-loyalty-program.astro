@@ -1,204 +1,88 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { YEARS_CLAIM } from '../lib/company';
 
-// Source of truth: GRG_ChannelLoyalty_Core_Mock_v3 (1).html, sections S01-S07.
-// The mock's own topbar, S08 footer and the S01-S08 marker chips are excluded —
-// the site Navbar and Footer come from Layout.astro.
+// Rebuilt from the approved Channel_Loyalty_V1_Results_Updated_Final design,
+// which was supplied as rendered build output rather than source. Restoring it
+// as Astro meant: dropping the Layout chrome the export had baked in (navbar,
+// footer, favicons, the shared animation observer), rendering the twelve client
+// logos and the nine FAQs from the data below instead of the 24 and 9 literal
+// blocks the export contained, and keeping the existing responsive AVIF/WebP
+// hero srcset in place of the single 720px image the export had inlined.
 //
-// The mock's dashed IMG 01, IMG 01b, IMG 02 and IMG 03 placeholders have no
-// matching asset, so those slots are left out rather than shipping broken
-// <img> tags. The one exception is the client logo strip (IMG 03), which is
-// rendered from the twelve logos the homepage already publishes.
+// The export was a review copy: its form handler was a stub that showed
+// "this is a review copy" and sent nothing. The live handler below is carried
+// over from the previous version of this page, with LABEL updated to match the
+// design's renamed submit button.
 
-const heroChecks = [
-  'Distributors, retailers, influencers, dealership teams, direct sales teams and store staff earn on one platform.',
-  'Each partner has one record across every scheme.',
-  'Payment reaches the verified account of the partner, usually within 24 hours of approval.',
-];
-
-const stats = [
-  `${YEARS_CLAIM} in the rewards business`,
-  'More than ₹500 Cr of rewards a year',
-  'More than 1 million people paid across programs',
-  'ISO 27001 certified',
-];
-
-const audiences = [
-  {
-    who: 'Distributor',
-    influences: 'The stock level, paid for from own working capital',
-    earns: 'Volume slabs and territory coverage',
-  },
-  {
-    who: 'Retailer or dealer',
-    influences: 'The counter space given to each brand',
-    earns: 'Verified secondary sales and focus products',
-  },
-  {
-    who: 'Influencer: mechanic, technician, carpenter, painter or applicator',
-    influences: 'The brand recommended on the job',
-    earns: 'A code scan or an invoice photograph',
-  },
-  {
-    who: 'Dealership sales team',
-    influences: 'The product recommended to the customer',
-    earns: 'Target achievement, approved along the reporting line',
-  },
-  {
-    who: 'Direct sales team',
-    influences: 'Primary sales against the plan',
-    earns: 'Targets and slabs set by region',
-  },
-  {
-    who: 'Franchise store staff',
-    influences: 'The product shown first at the counter',
-    earns: 'Monthly rules by brand, category and store format',
-  },
-];
-
-const steps = [
-  {
-    title: 'Sign-up and verification',
-    body: 'The partner signs up once. The platform checks PAN, bank account and mobile number before the first payment.',
-  },
-  {
-    title: 'Recording the sale',
-    body: 'A code scan, an invoice photograph or a distributor data feed records each sale against the partner.',
-  },
-  {
-    title: 'Calculation and payout',
-    body: 'The platform works out the earning as data arrives. Approved amounts reach the partner by bank transfer, Unified Payments Interface (UPI) or voucher.',
-  },
-];
-
-const requirements = [
-  {
-    title: 'Scheme changes without a software release',
-    body: 'Rates, slabs and reward levels are settings. The program team changes them in hours at no extra cost.',
-  },
-  {
-    title: 'Visit list for the brand field team',
-    body: 'The list shows each retailer short of a slab. The manager closes the gap during the visit.',
-  },
-  {
-    title: 'Misuse checks before payment',
-    body: 'The platform flags duplicate identities, claims from outside the mapped territory and unusual scan speed first.',
-  },
-  {
-    title: 'Program messages on WhatsApp',
-    body: 'The platform sends target alerts, scheme announcements and statements in the language of the partner.',
-  },
-];
-
-const results = [
-  {
-    fig: '30% to 80%',
-    lab: 'Active retailers, before and after',
-    cli: 'FMCG brand',
-    body: 'The brand field team signed retailers up on a mobile form.',
-  },
-  {
-    fig: '65 days to 5',
-    lab: 'Time from sale to payout',
-    cli: 'Retail brand',
-    body: 'A real-time calculation on the platform replaced the monthly spreadsheet.',
-  },
-  {
-    fig: '13 years',
-    lab: 'Three programs for one client without a break',
-    cli: 'Lubricants brand',
-    body: 'Each program has separate rules, users and rewards on one platform.',
-  },
-];
-
-// IMG 03, the client logo strip. These are the twelve logos the homepage
-// already publishes, so the section introduces no client name that is not
-// already public on grgindia.in.
 const clientLogos = [
-  { src: '/images/logos/sbi-card.png', alt: 'SBI Card', width: 444, height: 150 },
-  { src: '/images/logos/hdfc-bank.png', alt: 'HDFC Bank', width: 248, height: 130 },
-  { src: '/images/logos/Dell.png', alt: 'Dell', width: 444, height: 150 },
-  { src: '/images/logos/fujitsu.png', alt: 'Fujitsu', width: 768, height: 385 },
-  { src: '/images/logos/godrej.png', alt: 'Godrej', width: 444, height: 150 },
-  { src: '/images/logos/apar.jpg', alt: 'APAR', width: 900, height: 900, blend: true },
-  { src: '/images/logos/schneider-electric.png', alt: 'Schneider Electric', width: 248, height: 130 },
-  { src: '/images/logos/dalmia.png', alt: 'Dalmia', width: 390, height: 130 },
-  { src: '/images/logos/PRESTIGE.png', alt: 'Prestige', width: 444, height: 150 },
-  { src: '/images/logos/gulf.png', alt: 'Gulf', width: 444, height: 150 },
-  { src: '/images/logos/tafe.png', alt: 'TAFE', width: 768, height: 385 },
-  { src: '/images/logos/Mahindra.png', alt: 'Mahindra', width: 444, height: 150 },
+  { src: '/images/logos/sbi-card.png', alt: 'SBI Card', w: 118 },
+  { src: '/images/logos/hdfc-bank.png', alt: 'HDFC Bank', w: 76 },
+  { src: '/images/logos/Dell.png', alt: 'Dell', w: 118 },
+  { src: '/images/logos/fujitsu.png', alt: 'Fujitsu', w: 80 },
+  { src: '/images/logos/godrej.png', alt: 'Godrej', w: 118 },
+  { src: '/images/logos/apar.jpg', alt: 'APAR', w: 40 },
+  { src: '/images/logos/schneider-electric.png', alt: 'Schneider Electric', w: 76 },
+  { src: '/images/logos/dalmia.png', alt: 'Dalmia', w: 120 },
+  { src: '/images/logos/PRESTIGE.png', alt: 'Prestige', w: 118 },
+  { src: '/images/logos/gulf.png', alt: 'Gulf', w: 118 },
+  { src: '/images/logos/tafe.png', alt: 'TAFE', w: 80 },
+  { src: '/images/logos/Mahindra.png', alt: 'Mahindra', w: 118 },
 ];
 
-// Questions are written to match how buyers phrase them in search, not how
-// the page phrases them. Every answer is drawn from the body copy above, so
-// nothing here makes a claim the page does not already make.
 const faqs = [
   {
     q: 'What is a channel loyalty program?',
-    a: 'A program that rewards the distributors, retailers, influencers and sales teams who move a brand’s product. The brand does not employ most of them, so the program identifies each one, records what they sold and pays them directly. One platform covers every audience, and each audience earns on its own measure.',
+    a: [
+      'A channel loyalty program is a loyalty program for channel partners: the distributors, retailers and influencers of a brand. The brand does not employ these partners. Each verified sale is recorded. Each partner is paid into a verified account.',
+    ],
   },
   {
-    q: 'How does a channel loyalty program work?',
-    a: 'In three steps. The partner signs up once and the platform checks PAN, bank account and mobile number before the first payment. A code scan, an invoice photograph or a distributor data feed then records each sale against that partner. The platform works out the earning as data arrives, and approved amounts reach the partner by bank transfer, Unified Payments Interface (UPI) or voucher, usually within 24 hours of approval.',
+    q: 'What does a channel loyalty platform do?',
+    a: [
+      'The brand uses a channel loyalty platform to run the program. Partner verification, sales recording and reward payment are all done on it. On My Incentives the brand field team also gets a visit list.',
+    ],
   },
   {
-    q: 'What is channel incentive management?',
-    a: 'Designing a scheme, recording what each partner sells, working out what each one earns and paying it, across every scheme a brand has live at the same time. A channel incentive program on one platform runs a national scheme, a regional campaign and a product launch together.',
+    q: 'What is B2B loyalty program software?',
+    a: [
+      'B2B loyalty program software is used to run a loyalty program for businesses and tradespeople. Each partner is verified once. A separate rule can be set for each audience.',
+    ],
   },
   {
-    q: 'What is the difference between a channel loyalty program and a trade scheme?',
-    a: 'A trade scheme changes the price on the invoice. A loyalty program pays a named partner against a verified action, and the record, the completed verification and the earning history stay with that partner across every scheme.',
+    q: 'Which B2B loyalty schemes can be set up on the platform?',
+    a: [
+      'Scan and earn, volume slabs, growth over a base period, focus products, tiers and milestone bonuses can all be set up on the B2B loyalty platform.',
+    ],
   },
   {
-    q: 'How do distributor and dealer incentive programs work?',
-    a: 'They pay on different things, because the two audiences influence different things. A distributor decides the stock level, paid for from its own working capital, so it earns on volume slabs and territory coverage. A retailer or dealer decides the counter space given to each brand, so it earns on verified secondary sales and focus products.',
+    q: 'How is the partner paid in a B2B rewards program?',
+    a: [
+      'The partner chooses cash, a voucher or merchandise at redemption. Cash is paid into the bank account or the Unified Payments Interface (UPI) ID of the partner.',
+    ],
   },
   {
-    q: 'How are channel partner incentives calculated?',
-    a: 'The platform works out the earning as data arrives, applying the rates, slabs and reward levels set for each audience. Those are settings rather than code, so the program team changes them in hours at no extra cost and without a software release.',
+    q: 'Can a loyalty program for B2B customers be run on the platform?',
+    a: [
+      'Yes. Every business buying from the brand can be enrolled. Each business earns on purchases and on verified secondary sales.',
+    ],
   },
   {
-    q: 'What is channel loyalty software?',
-    a: 'Software that runs a loyalty program for people a brand does not employ. It has to verify an unfamiliar partner’s identity and bank account, apply different earning rules to distributors, retailers, influencers and sales teams at the same time, and pay a business rather than a consumer.',
+    q: 'What does a channel loyalty program cost?',
+    a: [
+      'There are four parts: a one-time set-up fee, a monthly platform and management fee, a handling fee on reward value and usage charges.',
+    ],
   },
   {
-    q: 'How do channel incentive programs prevent fraud?',
-    a: 'The platform flags duplicate identities, claims from outside the mapped territory and unusual scan speed before payment. PAN, bank account and mobile number are checked before a partner can be paid at all.',
+    q: 'How long does a scheme change take?',
+    a: [
+      'The account management team can make a change in hours. Rates, slabs and reward levels are settings. No software release is needed.',
+    ],
   },
   {
-    q: 'Is TDS applicable on channel partner incentives in India?',
-    // Cut from 116 words to 41: the statutory rate, the threshold and the
-    // reason PAN verification exists. The legal definition of a benefit or
-    // perquisite, the 2022 commencement date and the CBDT note on which
-    // discounts fall outside 194R were dropped as detail a tax advisor
-    // supplies anyway.
-    //
-    // The closing line "Confirm how it applies to your scheme with your tax
-    // advisor" was also removed on request. The page therefore states a tax
-    // position without directing the reader to verify it. The citation to the
-    // Income Tax Department below is now the only qualifier on this answer.
-    a: 'Yes, under Section 194R. Tax is deducted at 10 per cent once the value given to one partner crosses ₹20,000 in a financial year, which is why a verified PAN sits against every partner record before anything is paid.',
-    source: {
-      href: 'https://www.incometaxindia.gov.in/w/tds-on-benefit-or-perquisite-arising-from-business-or-profession',
-      label: 'Income Tax Department, Government of India — Section 194R',
-    },
-  },
-  {
-    q: 'How much do brands spend on channel incentives?',
-    a: 'McKinsey puts trade incentives at 8 to 11 per cent of revenue for most organisations, with some spending up to 20 per cent, based on its analysis of India-specific trade scheme spend. The same work found that more than half of channel partners with flat or falling sales still receive incentives, often because volume slabs reward absolute scale rather than growth. A channel loyalty program narrows that gap by paying a named partner against a verified action instead of spreading a budget across a territory.',
-    source: {
-      href: 'https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/reimagining-trade-spend-from-cost-center-to-growth-catalyst',
-      label: 'McKinsey & Company, “Reimagining trade spend”, June 2026',
-    },
-  },
-  {
-    q: 'Is GRG India ISO 27001 certified?',
-    a: 'Yes. Tajonline (India) Pvt. Ltd., trading as GRG India, holds ISO/IEC 27001:2022 certificate GIS1115, issued by Shamkris Global Inspection Services. The certified scope is reward and recognition programs, incentive and loyalty programs, and sales schemes and promotions for corporate clients, so it covers the work described on this page rather than a separate part of the business. First registered in July 2021 and valid to 1 July 2027. The number can be checked against the certification body’s public register.',
-    source: {
-      href: 'https://www.shamkris.com/certificate-check',
-      label: 'Shamkris Global certificate register — check certificate GIS1115',
-    },
+    q: 'Can an existing program be transferred from another vendor?',
+    a: [
+      'Yes. GRG India has transferred several programs with planned steps and pre-built integrations.',
+    ],
   },
 ];
 
@@ -209,10 +93,7 @@ const faqSchema = {
     name: f.q,
     acceptedAnswer: {
       '@type': 'Answer',
-      // Where an answer cites an external source, the citation is carried into
-      // the schema as an anchor so the structured data and the visible answer
-      // say the same thing. FAQPage answerText permits <a>.
-      text: f.source ? `${f.a} <a href="${f.source.href}">${f.source.label}</a>` : f.a,
+      text: f.a.join(' '),
     },
   })),
 };
@@ -239,892 +120,214 @@ const jsonLd = {
 ---
 
 <Layout
-  title="Channel Loyalty Program and Platform | GRG India"
-  description="GRG India designs, runs and manages channel loyalty programs for distributors, retailers and influencers. Each partner has one record across every scheme."
+  title="Channel Loyalty Program | B2B Loyalty Platform"
+  description="Drive more sales with a channel loyalty platform. Manage dealer and distributor rewards, incentives and partner engagement with GRG India's My Incentives."
   canonical="https://www.grgindia.in/channel-loyalty-program/"
   ogImage="https://www.grgindia.in/images/solutions/channel-og.png"
   jsonLd={jsonLd}
 >
-  <!-- S01 — Hero. The mock sets this as a 1.05fr / .95fr split: copy left,
-       IMG 01 right. Below lg the grid collapses and the image, second in
-       source order, stacks under the copy. -->
-  <section class="py-6 md:py-8 bg-[#f5f5f8]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-10 items-start">
-      <div>
-        <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">
-          Channel loyalty programs
-        </p>
-        <h1 class="mt-4 text-4xl md:text-5xl font-bold text-navy anim-fade-up" data-anim-delay="50">
-          Channel loyalty programs for the people outside the brand payroll
-        </h1>
-        <p class="mt-6 text-lg md:text-xl text-gray-600 anim-fade-up" data-anim-delay="100">
-          The distributor, the retailer and the mechanic influence the purchase decision. None of the
-          three is on the brand payroll. GRG India designs, runs and manages the loyalty program
-          behind that decision.
-        </p>
-
-        <ul class="mt-8 space-y-4 anim-fade-up" data-anim-delay="150">
-          {
-            heroChecks.map((item) => (
-              <li class="flex gap-3">
-                <span class="mt-2 h-2.5 w-2.5 flex-shrink-0 rounded-sm bg-brand" aria-hidden="true" />
-                <span class="text-base text-gray-700">{item}</span>
-              </li>
-            ))
-          }
-        </ul>
-
-        <!-- CTA and the G2 badge on one row at every width, including phones.
-             They previously wrapped to two lines below sm because at full
-             size they need about 470px and a 390px phone offers 358px.
-             Rather than wrap, both shrink below sm: tighter padding, smaller
-             type, smaller stars, and the badge's text label is hidden. That
-             brings the row to roughly 275px, which fits a 360px phone.
-
-             nowrap below sm so neither can drop; flex-wrap returns at sm
-             where there is room. shrink-0 on both stops flex squashing the
-             button instead of keeping its size. -->
-        <div
-          class="mt-8 flex flex-nowrap items-center gap-3 anim-fade-up sm:flex-wrap sm:gap-4"
-          data-anim-delay="200"
-        >
-          <a
-            href="#next-step"
-            class="inline-block shrink-0 bg-brand text-white text-sm sm:text-base font-semibold px-5 py-3 sm:px-7 sm:py-3.5 rounded-lg hover:bg-brand-dark transition-colors"
-          >
-            Book a demo
-          </a>
-
-          <!-- G2 reviews badge, same markup as the one on /retail/. Two
-               additions retail does not have, neither of which changes a
-               pixel: the stars are aria-hidden so a screen reader does not
-               read five star glyphs, and the link carries an aria-label. -->
-          <a
-            href="https://www.g2.com/products/my-incentives/reviews"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Read our reviews on G2, rated four and a half out of five"
-            class="inline-flex shrink-0 items-center gap-2 sm:gap-3 bg-white border border-gray-200 rounded-lg px-3 sm:px-4 py-2 hover:shadow-md transition-shadow"
-          >
-            <div class="flex items-center gap-0.5" aria-hidden="true">
-              <span class="text-[#FF492C] text-base sm:text-xl">&#9733;&#9733;&#9733;&#9733;</span><span
-                class="text-[#FF492C] text-base sm:text-xl opacity-50">&#9733;</span
-              >
-            </div>
-            <!-- Hidden below sm so the row fits a phone on one line. Nothing
-                 is lost to a screen reader: the link's aria-label already
-                 reads "Read our reviews on G2, rated four and a half out of
-                 five". -->
-            <span class="hidden sm:inline text-sm font-medium text-gray-700">Read our reviews on</span>
-            <svg
-              width="32"
-              height="32"
-              viewBox="0 0 40 40"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              class="h-7 w-7 sm:h-8 sm:w-8"
-            >
-              <rect width="40" height="40" rx="8" fill="#FF492C"></rect>
-              <text x="12" y="28" fill="white" font-size="22" font-weight="bold" font-family="Arial, sans-serif">G</text>
-              <text x="24" y="22" fill="white" font-size="12" font-weight="bold" font-family="Arial, sans-serif">2</text>
-            </svg>
-          </a>
-        </div>
-
-        <p class="mt-4 text-sm text-gray-500 anim-fade-up" data-anim-delay="250">
-          The program runs on <a
-            href="/my-incentives-for-sales-motivation/"
-            class="text-brand hover:underline">My Incentives</a
-          >, the GRG India channel loyalty platform.
-        </p>
-
-      </div>
-
-        <!-- IMG 01 — the My Incentives platform showing partners by role and
-             territory. A transparent cut-out (28% clear), so it sits on the
-             #f5f5f8 hero fill with no rectangle edge. Eager with
-             fetchpriority high: this is the LCP element. -->
-        <!-- This is the LCP element, so it is tuned for it rather than for
-             convenience. AVIF is listed first and runs about 30% under WebP at
-             every width: the 720w file a desktop fetches is 13 KB against 18
-             KB. Three widths so a phone never pulls the desktop file.
-
-             fetchpriority="high" with no lazy attribute keeps it in the
-             preload scanner's first pass. width and height are the intrinsic
-             size, so the 1.51 aspect ratio is reserved before any bytes land
-             and the block contributes nothing to CLS.
-
-             The My Incentives dashboard on a laptop. Supplied flat on white,
-             which would have shown as a rectangle on the #f5f5f8 hero, so the
-             background was knocked out: near-white (min channel 246 or above)
-             flood-filled inwards from the border only.
-
-             Border-only matters. A blanket "remove all near-white" would have
-             punched holes through the dashboard itself, which is mostly white.
-             Filling from the edge took 27.5% of the canvas and left the 42.2%
-             of white inside the screen and sidebar intact. Colour under clear
-             pixels was zeroed so no fringe bleeds in on re-encode, then the
-             canvas was cropped to the artwork at 1512x835.
-
-             The six-audience hub that was briefly here has gone back to being
-             unused; it was removed from the audiences section below and is
-             not on the page in either place now. -->
-        <!-- Centred in its column. mx-auto with a max-width so the panel does
-             not stretch to the full column on a wide screen, and the grid's
-             items-start is overridden to self-center so it sits level with
-             the middle of the copy beside it rather than pinned to the top. -->
-        <figure class="m-0 mx-auto w-full max-w-[560px] lg:self-center">
-        <picture>
-          <source
-            type="image/avif"
-            srcset="/images/solutions/channel-hero-dash-480.avif 480w, /images/solutions/channel-hero-dash-720.avif 720w, /images/solutions/channel-hero-dash-1068.avif 1068w"
-            sizes="(min-width: 1280px) 551px, (min-width: 1024px) calc(47.5vw - 60px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-          />
-          <source
-            type="image/webp"
-            srcset="/images/solutions/channel-hero-dash-480.webp 480w, /images/solutions/channel-hero-dash-720.webp 720w, /images/solutions/channel-hero-dash-1068.webp 1068w"
-            sizes="(min-width: 1280px) 551px, (min-width: 1024px) calc(47.5vw - 60px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-          />
-          <img
-            width="1512"
-            height="835"
-            src="/images/solutions/channel-hero-dash-720.webp"
-            alt="The My Incentives dashboard on a laptop. A sidebar lists dashboard, partners, campaigns, claims, payouts and reports. Three summary cards read 2,482 total partners up 12 per cent, 8,921 total claims up 18 per cent and ₹48,60,000 in payouts up 24 per cent. Below them a rising performance trend line and a donut chart splitting partners into retailer 40 per cent, distributor 30 per cent, influencer 20 per cent and sales team 10 per cent."
-            fetchpriority="high"
-            decoding="async"
-            class="w-full h-auto anim-fade-in"
-            data-anim-delay="200"
-          />
-        </picture>
-          <!-- Same disclaimer, same wording and same type scale as the one
-               under the dashboard panels on /solar/. The dashboard is a
-               screenshot of the product populated with made-up figures, so it
-               has to say so wherever it appears. -->
-          <figcaption class="mt-3 text-center text-xs text-gray-500 anim-fade-in" data-anim-delay="250">
-            Sample view. Figures are illustrative and do not represent a live program.
-          </figcaption>
-        </figure>
-      </div>
-
-      <div
-        class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-gray-200 anim-fade-up"
-        data-anim-delay="350"
-      >
-        {
-          stats.map((stat, i) => (
-            <div
-              class:list={[
-                'px-5 py-5 text-sm font-semibold text-navy',
-                i > 0 && 'border-t border-gray-200 sm:border-t-0 sm:border-l',
-                i === 2 && 'sm:border-t sm:border-l-0 lg:border-t-0 lg:border-l',
-              ]}
-            >
-              {stat}
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- S02 — The audiences -->
-  <section class="py-6 md:py-8 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- The eyebrow and heading belong INSIDE the left column. Sitting them
-           above the grid meant items-center only centred the one-paragraph
-           lede against a 390px image, which left a large hole under the
-           heading. As one block the whole text column centres together. -->
-      <!-- IMG 02, the six-audience hub artwork, was removed from here on
-           request: an updated version of the same illustration is now the
-           hero image, and running it twice on one page would be repetition.
-
-           With the image gone there is no second column, so the two-column
-           grid goes too and the heading block runs full width above the
-           table. The lede keeps a max-width so it does not stretch the whole
-           1280px and lose its measure. -->
-      <div>
-        <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">
-          The audiences
-        </p>
-        <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
-          Six audiences on one platform
-        </h2>
-        <p class="mt-4 max-w-3xl text-lg text-gray-600 anim-fade-up" data-anim-delay="100">
-          A loyalty program for channel partners and a sales incentive scheme run on the same platform.
-          A person enrols once for every scheme.
-        </p>
-      </div>
-
-      <div class="mt-8 overflow-x-auto anim-fade-up" data-anim-delay="200">
-        <table class="w-full min-w-[720px] border-collapse text-left">
-          <thead>
-            <tr class="bg-[#f2f3f6]">
-              <th class="border border-gray-200 px-4 py-3 text-sm font-bold text-navy">Audience</th>
-              <th class="border border-gray-200 px-4 py-3 text-sm font-bold text-navy">
-                What the audience influences
-              </th>
-              <th class="border border-gray-200 px-4 py-3 text-sm font-bold text-navy">
-                What the audience earns on
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              audiences.map((a) => (
-                <tr>
-                  <td class="border border-gray-200 px-4 py-3 align-top text-sm font-semibold text-navy">
-                    {a.who}
-                  </td>
-                  <td class="border border-gray-200 px-4 py-3 align-top text-sm text-gray-600">
-                    {a.influences}
-                  </td>
-                  <td class="border border-gray-200 px-4 py-3 align-top text-sm text-gray-600">
-                    {a.earns}
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- S03 — How it runs -->
-  <section class="py-6 md:py-8 bg-[#f8f8f8]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">
-        How it runs
-      </p>
-      <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
-        Three steps on the channel loyalty platform
-      </h2>
-      <p class="mt-4 max-w-3xl text-lg text-gray-600 anim-fade-up" data-anim-delay="100">
-        The brand sets the budget and the scheme. The platform handles sign-up, recording and payout.
-      </p>
-
-      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-14 gap-y-10">
-        {
-          steps.map((s, i) => (
-            <div
-              class="border-l-[3px] border-brand pl-5 anim-fade-up"
-              data-anim-delay={150 + i * 50}
-            >
-              <h3 class="text-base font-bold text-navy">{s.title}</h3>
-              <p class="mt-2 text-[15px] text-gray-600">{s.body}</p>
-            </div>
-          ))
-        }
-      </div>
-
-      <p class="mt-8 max-w-3xl text-base text-gray-600 anim-fade-up" data-anim-delay="320">
-        A channel incentive program on this platform runs a national scheme, a regional campaign and a
-        product launch at the same time.
-      </p>
-    </div>
-  </section>
-
-  <!-- S04 — What is different -->
-  <section class="py-6 md:py-8 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">
-        What is different
-      </p>
-      <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
-        Four requirements of a B2B loyalty platform
-      </h2>
-      <p class="mt-4 max-w-3xl text-lg text-gray-600 anim-fade-up" data-anim-delay="100">
-        The brand does not employ the people on a channel loyalty program. Loyalty program software
-        for channel incentives pays them.
-      </p>
-
-      <div class="mt-8 grid sm:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-10">
-        {
-          requirements.map((r, i) => (
-            <div
-              class="border-l-[3px] border-brand pl-5 anim-fade-up"
-              data-anim-delay={150 + i * 50}
-            >
-              <h3 class="text-base font-bold text-navy">{r.title}</h3>
-              <p class="mt-2 text-[15px] text-gray-600">{r.body}</p>
-            </div>
-          ))
-        }
-      </div>
-
-      <p class="mt-8 max-w-3xl text-base text-gray-600 anim-fade-up" data-anim-delay="350">
-        A B2B rewards program needs all four.
-      </p>
-    </div>
-  </section>
-
-  <!-- S05 — Results -->
-  <section class="py-6 md:py-8 bg-[#f8f8f8]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">Results</p>
-      <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
-        Changes on programs already running
-      </h2>
-      <p class="mt-4 text-lg text-gray-600 anim-fade-up" data-anim-delay="100">
-        Figures as of March 2026.
-      </p>
-
-      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {
-          results.map((r, i) => (
-            <div
-              class="rounded-lg border border-gray-200 bg-white p-6 anim-fade-up"
-              data-anim-delay={150 + i * 50}
-            >
-              <div class="text-2xl font-bold leading-tight text-navy">{r.fig}</div>
-              <div class="mt-2 text-sm font-bold text-navy">{r.lab}</div>
-              <div class="mt-0.5 text-[13px] text-gray-500">{r.cli}</div>
-              <p class="mt-3 text-[13.5px] text-gray-600">{r.body}</p>
-            </div>
-          ))
-        }
-      </div>
-
-      <!-- Clients, formerly its own section (S06). Merged in here because
-           both blocks answer the same question, which is whether these
-           programs actually run and who for. The logo strip is subordinate to
-           the Results heading now rather than competing with it, so the H2 it
-           carried is an H3 and its eyebrow is gone.
-
-           IMG 03 in the mock: a greyscale logo strip, rendered as a CSS-only
-           marquee with the list drawn twice so the track slides exactly -50%
-           and the loop has no seam. No library, no JavaScript. The duplicate
-           set is aria-hidden so a screen reader hears each client once. -->
-      <div class="mt-8 border-t border-gray-200 pt-6">
-        <h3 class="text-sm font-bold text-navy anim-fade-up" data-anim-delay="300">
-          Brands served by GRG India
-        </h3>
-        <div
-          class="logo-marquee mt-8 anim-fade-up"
-          data-anim-delay="350"
-          role="group"
-          aria-label="Brands running channel loyalty programs on My Incentives"
-        >
-          <div class="logo-track">
-            {
-              [0, 1].map((copy) => (
-                <ul
-                  class="flex shrink-0 items-center gap-12 pr-12 pl-12"
-                  aria-hidden={copy === 1 ? 'true' : undefined}
-                >
-                  {clientLogos.map((logo) => (
-                    <li class="shrink-0">
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        src={logo.src}
-                        alt={copy === 0 ? logo.alt : ''}
-                        width={logo.width}
-                        height={logo.height}
-                        class="h-10 w-auto object-contain grayscale opacity-70 transition duration-300 hover:grayscale-0 hover:opacity-100"
-                        style={logo.blend ? 'mix-blend-mode:multiply' : undefined}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S07 — Call to action -->
-  <section id="next-step" class="py-6 md:py-8 bg-[#f5f5f8] scroll-mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        <div>
-          <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">
-            Next step
-          </p>
-          <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
-            A walkthrough of a channel loyalty program for your channel
-          </h2>
-          <p class="mt-6 text-lg text-gray-600 anim-fade-up" data-anim-delay="100">
-            Tell us the channel and the number of partners. We will show how the program would be set
-            up for it.
-          </p>
-          <!-- A line describing the length and format of the call sat here
-               and was removed along with the rest of that wording. -->
-          <p class="mt-4 text-sm text-gray-500 anim-fade-up" data-anim-delay="150">
-            Or write to <a href="mailto:contactus@grgindia.in" class="text-brand hover:underline"
-              >contactus@grgindia.in</a
-            >
-          </p>
-        </div>
-
-        <!-- The mock specifies Name, Work email and Company only. Phone and the
-             partner count are added back because api/contact.js rejects any
-             submission missing them (line 62 returns a 400), so the three-field
-             form as drawn would fail on every send. -->
-        <div class="relative rounded-xl border border-gray-200 bg-white p-6 sm:p-8 anim-fade-up" data-anim-delay="150">
-          <form class="space-y-5" id="channel-form">
-            <!-- Honeypot — hidden from real users, bots auto-fill it -->
-            <div class="absolute opacity-0 top-0 left-0 h-0 w-0 -z-10" aria-hidden="true">
-              <label for="channel-website">Website</label>
-              <input type="text" id="channel-website" name="website" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <div>
-              <label for="channel-name" class="block text-sm font-medium text-gray-700 mb-1">
-                Name <span class="text-red-400">*</span>
-              </label>
-              <input
-                type="text"
-                id="channel-name"
-                name="name"
-                required
-                placeholder="Your name"
-                class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors"
+   <section class="py-4 md:py-5 bg-[#f5f5f8]"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <!-- items-center sits the artwork level with the middle of the copy
+             column at lg and above. The copy runs taller than the image, which
+             is 459px at the 520px cap, so centring balances the two rather than
+             leaving the artwork stranded high with space beneath it.
+             Below lg the grid collapses to one column, and the order classes
+             put the image first there: it is second in source order so the
+             headline is what a screen reader and a crawler meet first, but on a
+             phone it should be the first thing seen. --> <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-6 lg:gap-8 items-center"> <div class="order-2 lg:order-1"> <!-- Eyebrow: short brand rule then the label, as in the reference.
+               aria-hidden on the rule so a screen reader meets the words only. --> <!-- "program", not "platform", which keeps the h1 clear of the term
+               a separate platform page is to take.
+  
+               Sentence case throughout, where the rest of the site title-cases
+               its h1s. Single colour, the same navy every other h1 uses.
+  
+               The phrase "B2B loyalty platform" stays out, from the
+               capabilities heading and one FAQ answer, replaced there by
+               "a channel loyalty platform". --> <h1 class="mt-5 text-4xl md:text-5xl font-bold leading-[1.1] text-navy anim-fade-up" data-anim-delay="50">Drive More Sales Through Your Channel Partners</h1> <!-- Bold, as the reference shows it, and a link as well. It was a
+               plain <strong> while the grey "The program runs on My Incentives"
+               line under the CTA row carried the link; that line has now been
+               removed, so without this the hero has no route to the product
+               page at all. The link now sits on the product name itself.
+  
+               Every other page hedges the payout claim as "usually within 24
+               hours of approval". This one states it flat, as supplied. --> <p class="mt-6 text-lg text-gray-600 anim-fade-up" data-anim-delay="100">Launch and manage distributor, retailer and influencer loyalty programs from one platform. Motivate partners to sell more, reward performance and simplify scheme management with <a class="font-semibold text-navy underline decoration-gray-300 underline-offset-4 hover:text-brand hover:decoration-brand transition-colors" href="/my-incentives-for-sales-motivation/">My Incentives</a>.</p> <!-- Primary action plus a secondary one. The G2 reviews badge used to
+               share this row and has moved down to the results section, where
+               proof sits next to proof rather than competing with the first
+               call to action.
+  
+               The second button anchors to the capability tabs further down
+               this page rather than leaving it, so a visitor who wants to look
+               before booking does not have to go anywhere. --> <div class="mt-8 flex flex-wrap items-center gap-4 anim-fade-up" data-anim-delay="150"> <a class="inline-block bg-brand text-white font-semibold px-7 py-3.5 rounded-lg hover:bg-brand-dark transition-colors" href="#next-step">
+  Book a demo
+  </a> <a class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-7 py-3.5 font-semibold text-navy transition-all hover:border-gray-300 hover:shadow-sm" href="#platform">
+  See the platform
+  <span aria-hidden="true">↓</span> </a> </div> </div> <!-- IMG 01 — five channel partners feeding one platform. The dark
+               dashboard card drawn in the supplied reference sat here briefly
+               and was swapped back out for this illustration on request. The
+               card is gone entirely: nothing on the page now draws an interface
+               that is not a real screenshot.
+  
+               This is the LCP element, so it is tuned for it rather than for
+               convenience. AVIF is listed first and runs about 30% under WebP
+               at every width: the 520w file a desktop fetches is 45 KB against
+               65 KB. Four widths so a phone never pulls the desktop file.
+  
+               fetchpriority="high" with no lazy attribute keeps it in the
+               preload scanner's first pass. width and height are the intrinsic
+               size of the cropped asset, so the 1.075 aspect ratio is reserved
+               before any bytes land and the block contributes nothing to CLS.
+  
+               RESOLUTION CAVEAT. The supplied file was 1312x1199 but the drawing
+               inside it is only 795x701; the rest was transparent padding.
+               Cropping to the artwork gives 795x701, which at the 520px cap is
+               1.53x density rather than a true 2x. It is not upscaled: inventing
+               pixels would look worse than serving the smaller file honestly. A
+               genuine re-export at 1600px of artwork, not a 1600px canvas, would
+               fix it, and only these files would need replacing. --> <div class="order-1 mx-auto w-full max-w-[520px] lg:order-2"> <picture> <picture>
+              <source
+                type="image/avif"
+                srcset="/images/solutions/channel-hero-dash-480.avif 480w, /images/solutions/channel-hero-dash-720.avif 720w, /images/solutions/channel-hero-dash-1068.avif 1068w"
+                sizes="(min-width: 1280px) 551px, (min-width: 1024px) calc(47.5vw - 60px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
               />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="channel-email" class="block text-sm font-medium text-gray-700 mb-1">
-                  Work email <span class="text-red-400">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="channel-email"
-                  name="work-email"
-                  required
-                  placeholder="you@company.com"
-                  class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors"
-                />
-              </div>
-              <div>
-                <label for="channel-phone" class="block text-sm font-medium text-gray-700 mb-1">
-                  Phone Number <span class="text-red-400">*</span>
-                </label>
-                <div class="flex">
-                  <span class="inline-flex items-center px-3 text-sm text-gray-600 bg-gray-100 border border-r-0 border-gray-300 rounded-l-lg">+91</span>
-                  <input
-                    type="tel"
-                    id="channel-phone"
-                    name="phone"
-                    required
-                    pattern="[0-9]{10}"
-                    maxlength="10"
-                    title="Enter 10-digit mobile number"
-                    placeholder="XXXXX XXXXX"
-                    class="w-full border border-gray-300 rounded-r-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors"
+              <source
+                type="image/webp"
+                srcset="/images/solutions/channel-hero-dash-480.webp 480w, /images/solutions/channel-hero-dash-720.webp 720w, /images/solutions/channel-hero-dash-1068.webp 1068w"
+                sizes="(min-width: 1280px) 551px, (min-width: 1024px) calc(47.5vw - 60px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+              />
+              <img
+                width="1512"
+                height="835"
+                src="/images/solutions/channel-hero-dash-720.webp"
+                alt="A laptop showing the My Incentives dashboard. A side menu lists Dashboard, Partners, Campaigns, Claims, Payouts and Reports. Three cards read Total Partners 2,482, Total Claims 8,921 and Payouts 48,60,000 rupees, each with an upward change. Below them a Performance Trend line rises to the right, and a ring chart splits partners into retailer 40 percent, distributor 30 percent, influencer 20 percent and sales team 10 percent. Sample figures."
+                fetchpriority="high"
+                decoding="async"
+                class="w-full h-auto anim-fade-in"
+                data-anim-delay="200"
+              />
+            </picture> </picture> </div> </div> </div> </section> <nav aria-label="Sections of this page" class="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 lg:block" id="section-nav"> <ul class="flex flex-col items-end gap-1.5"><li> <a class="rail-link block rounded-full border border-gray-200 bg-white/90 px-3 py-1 text-xs font-medium text-gray-500 shadow-sm backdrop-blur transition-colors hover:border-gray-300 hover:text-navy" data-section-link="problem" href="#problem"> Problem </a> </li> <li> <a class="rail-link block rounded-full border border-gray-200 bg-white/90 px-3 py-1 text-xs font-medium text-gray-500 shadow-sm backdrop-blur transition-colors hover:border-gray-300 hover:text-navy" data-section-link="platform" href="#platform"> Platform </a> </li><li> <a class="rail-link block rounded-full border border-gray-200 bg-white/90 px-3 py-1 text-xs font-medium text-gray-500 shadow-sm backdrop-blur transition-colors hover:border-gray-300 hover:text-navy" data-section-link="results" href="#results"> Results </a> </li><li> <a class="rail-link block rounded-full border border-gray-200 bg-white/90 px-3 py-1 text-xs font-medium text-gray-500 shadow-sm backdrop-blur transition-colors hover:border-gray-300 hover:text-navy" data-section-link="faq" href="#faq"> FAQ </a> </li> </ul> </nav> <nav aria-label="Sections of this page" class="sticky top-16 z-40 border-b border-gray-200 bg-white/95 backdrop-blur lg:hidden" id="section-nav-mobile"> <ul class="section-chips flex items-center gap-1.5 overflow-x-auto px-4 py-2 sm:px-6"><li class="shrink-0"> <a class="rail-link block rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-500 transition-colors" data-section-link="problem" href="#problem"> Problem </a> </li> <li class="shrink-0"> <a class="rail-link block rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-500 transition-colors" data-section-link="platform" href="#platform"> Platform </a> </li><li class="shrink-0"> <a class="rail-link block rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-500 transition-colors" data-section-link="results" href="#results"> Results </a> </li><li class="shrink-0"> <a class="rail-link block rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-500 transition-colors" data-section-link="faq" href="#faq"> FAQ </a> </li> </ul> </nav> <a class="mobile-cta fixed right-4 z-40 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-brand-dark lg:hidden" href="#next-step">
+  Book a demo
+  </a> <section class="py-6 md:py-8 scroll-mt-28 lg:scroll-mt-20 bg-white" id="problem"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">
+  The difference
+  </p> <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
+  The same scheme, run two ways
+  </h2> <div class="mt-8 overflow-hidden rounded-xl border border-gray-200 bg-white anim-fade-up" data-anim-delay="100"> <table class="w-full border-collapse text-left"> <caption class="sr-only">Paper Scheme compared with My Incentives</caption> <thead> <tr class="border-b border-gray-200 bg-[#f8f8f8]"> <th class="px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-gray-500 sm:w-1/2 sm:px-6" scope="col">Paper Scheme</th> <th class="px-5 py-4 text-xs font-bold uppercase tracking-[0.12em] text-brand sm:w-1/2 sm:px-6" scope="col">My Incentives</th> </tr> </thead> <tbody> <tr class="border-t border-gray-200 bg-[#f8f8f8]"> <td class="px-5 py-4 align-top sm:px-6"> <span class="flex gap-3"> <svg aria-hidden="true" class="mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"> <path d="M6 6l12 12M18 6L6 18"></path> </svg> <span class="text-sm leading-relaxed text-gray-500">The scheme is announced on paper.</span> </span> </td> <td class="px-5 py-4 align-top sm:px-6"> <span class="flex gap-3"> <svg aria-hidden="true" class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"> <polyline points="20 6 9 17 4 12"></polyline> </svg> <span class="text-sm font-semibold leading-relaxed text-navy">The partner can check the target and the gap to the next slab.</span> </span> </td> </tr><tr class="border-t border-gray-200"> <td class="px-5 py-4 align-top sm:px-6"> <span class="flex gap-3"> <svg aria-hidden="true" class="mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"> <path d="M6 6l12 12M18 6L6 18"></path> </svg> <span class="text-sm leading-relaxed text-gray-500">The reward is paid through the distributor or the retailer.</span> </span> </td> <td class="px-5 py-4 align-top sm:px-6"> <span class="flex gap-3"> <svg aria-hidden="true" class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"> <polyline points="20 6 9 17 4 12"></polyline> </svg> <span class="text-sm font-semibold leading-relaxed text-navy">The reward is paid into the verified bank account of the partner.</span> </span> </td> </tr><tr class="border-t border-gray-200 bg-[#f8f8f8]"> <td class="px-5 py-4 align-top sm:px-6"> <span class="flex gap-3"> <svg aria-hidden="true" class="mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"> <path d="M6 6l12 12M18 6L6 18"></path> </svg> <span class="text-sm leading-relaxed text-gray-500">The brand field representative collects claim slips.</span> </span> </td> <td class="px-5 py-4 align-top sm:px-6"> <span class="flex gap-3"> <svg aria-hidden="true" class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"> <polyline points="20 6 9 17 4 12"></polyline> </svg> <span class="text-sm font-semibold leading-relaxed text-navy">The brand field representative gets a visit list.</span> </span> </td> </tr><tr class="border-t border-gray-200"> <td class="px-5 py-4 align-top sm:px-6"> <span class="flex gap-3"> <svg aria-hidden="true" class="mt-0.5 h-4 w-4 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"> <path d="M6 6l12 12M18 6L6 18"></path> </svg> <span class="text-sm leading-relaxed text-gray-500">A rate change takes weeks.</span> </span> </td> <td class="px-5 py-4 align-top sm:px-6"> <span class="flex gap-3"> <svg aria-hidden="true" class="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"> <polyline points="20 6 9 17 4 12"></polyline> </svg> <span class="text-sm font-semibold leading-relaxed text-navy">Schemes are changed by the GRG India account management team in hours.</span> </span> </td> </tr> </tbody> </table> </div> </div> </section>
+  <section class="py-6 md:py-8 bg-[#f8f8f8] scroll-mt-28 lg:scroll-mt-20" id="platform"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">
+  Platform capabilities
+  </p> <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
+  B2B Loyalty Platform
+  </h2> <div class="mt-8 anim-fade-up" data-anim-delay="150"> <!-- Below lg the vertical rail becomes horizontal pills. --> <div class="mb-6 flex flex-wrap gap-2 lg:hidden" role="tablist"> <button aria-selected="true" class="feature-tab rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 bg-brand text-white shadow-md" data-tab="audience" role="tab">Audience</button><button aria-selected="false" class="feature-tab rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 border border-gray-200 bg-white text-navy" data-tab="setup" role="tab">Programme Setup</button><button aria-selected="false" class="feature-tab rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 border border-gray-200 bg-white text-navy" data-tab="tracking" role="tab">Sales Tracking &amp; Verification</button><button aria-selected="false" class="feature-tab rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 border border-gray-200 bg-white text-navy" data-tab="rewards" role="tab">Rewards &amp; Engagement</button><button aria-selected="false" class="feature-tab rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 border border-gray-200 bg-white text-navy" data-tab="insights" role="tab">Insights &amp; Reporting</button></div> <div class="lg:grid lg:grid-cols-[240px_1fr] lg:gap-8"> <div class="hidden pt-2 lg:block" role="tablist"> <div class="border-l-2 border-gray-200"> <button aria-selected="true" class="feature-tab -ml-[2px] w-full border-l-2 px-5 py-3 text-left text-sm transition-all duration-200 border-brand bg-brand/5 font-semibold text-navy" data-tab="audience" role="tab">Audience</button><button aria-selected="false" class="feature-tab -ml-[2px] w-full border-l-2 px-5 py-3 text-left text-sm transition-all duration-200 border-transparent font-medium text-gray-500 hover:bg-gray-50 hover:text-navy" data-tab="setup" role="tab">Programme Setup</button><button aria-selected="false" class="feature-tab -ml-[2px] w-full border-l-2 px-5 py-3 text-left text-sm transition-all duration-200 border-transparent font-medium text-gray-500 hover:bg-gray-50 hover:text-navy" data-tab="tracking" role="tab">Sales Tracking &amp; Verification</button><button aria-selected="false" class="feature-tab -ml-[2px] w-full border-l-2 px-5 py-3 text-left text-sm transition-all duration-200 border-transparent font-medium text-gray-500 hover:bg-gray-50 hover:text-navy" data-tab="rewards" role="tab">Rewards &amp; Engagement</button><button aria-selected="false" class="feature-tab -ml-[2px] w-full border-l-2 px-5 py-3 text-left text-sm transition-all duration-200 border-transparent font-medium text-gray-500 hover:bg-gray-50 hover:text-navy" data-tab="insights" role="tab">Insights &amp; Reporting</button></div> </div> <div> <div class="feature-panel" data-panel="audience"><div class="rounded-2xl bg-white p-6 shadow-sm md:p-8"><div class="max-w-3xl"><h3 class="text-xl font-bold text-navy md:text-2xl">One platform for every channel audience</h3><p class="mt-3 text-sm leading-relaxed text-gray-600">Set different participation rules, targets and rewards for each group across your distribution network.</p></div><div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Distributors</h4><p class="mt-2 text-sm leading-relaxed text-gray-600">Reward volume slabs, territory coverage and primary sales performance.</p></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Retailers &amp; Dealers</h4><p class="mt-2 text-sm leading-relaxed text-gray-600">Encourage verified secondary sales, focus products and counter-level participation.</p></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Influencers</h4><p class="mt-2 text-sm leading-relaxed text-gray-600">Engage mechanics, technicians, carpenters, painters and applicators through scans and invoice submissions.</p></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Dealership Sales Teams</h4><p class="mt-2 text-sm leading-relaxed text-gray-600">Set incentives around target achievement and approved sales performance.</p></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Direct Sales Teams</h4><p class="mt-2 text-sm leading-relaxed text-gray-600">Motivate teams with region-wise targets, slabs and sales goals.</p></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Franchise Store Staff</h4><p class="mt-2 text-sm leading-relaxed text-gray-600">Drive product visibility and store-level participation with monthly reward rules.</p></article></div></div></div><div class="feature-panel hidden" data-panel="setup"><div class="rounded-2xl bg-white p-6 shadow-sm md:p-8"><div class="max-w-3xl"><h3 class="text-xl font-bold text-navy md:text-2xl">Set up schemes and performance levels</h3><p class="mt-3 text-sm leading-relaxed text-gray-600">Build incentive rules around each audience, then set the earning methods, targets and milestones that guide partner progress.</p></div><div class="mt-6 grid gap-4 sm:grid-cols-2"><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Flexible scheme rules</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Set incentive rates and per-SKU values.</li><li class="text-sm leading-relaxed text-gray-600">Define tier thresholds using IF, ELSE IF and ELSE conditions.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Different ways to earn</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Configure scan-and-earn schemes.</li><li class="text-sm leading-relaxed text-gray-600">Set volume slabs and growth over a base period.</li><li class="text-sm leading-relaxed text-gray-600">Reward focus products and tier-based performance.</li><li class="text-sm leading-relaxed text-gray-600">Make scheme changes without a software release.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Performance tiers and motivation</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Create separate tiers for distributors, retailers and influencers.</li><li class="text-sm leading-relaxed text-gray-600">Move partners between tiers using KPI thresholds and AND/OR logic.</li><li class="text-sm leading-relaxed text-gray-600">Use points-based leaderboards and scheduled quizzes.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Campaign approval</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Send each campaign and its budget to a point curator for approval before it goes live.</li></ul></article></div></div></div><div class="feature-panel hidden" data-panel="tracking"><div class="rounded-2xl bg-white p-6 shadow-sm md:p-8"><div class="max-w-3xl"><h3 class="text-xl font-bold text-navy md:text-2xl">Capture sales, connect data and verify activity</h3><p class="mt-3 text-sm leading-relaxed text-gray-600">Bring sales data into one programme, link each transaction to the right partner and run checks before payments are released.</p></div><div class="mt-6 grid gap-4 sm:grid-cols-2"><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Connect your existing systems</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Receive data from ERP and CRM systems such as SAP and Salesforce through APIs and webhooks.</li><li class="text-sm leading-relaxed text-gray-600">Connect through a direct feed from a distributor management system or sales database.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Capture and record sales</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Record sales through code scans, invoice photographs and referrals.</li><li class="text-sm leading-relaxed text-gray-600">Bring in sales through distributor data feeds.</li><li class="text-sm leading-relaxed text-gray-600">Link each transaction to the right partner.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Verify partners and check activity</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Partners sign up once.</li><li class="text-sm leading-relaxed text-gray-600">Check PAN, bank account and mobile number before the first payment, and GSTIN where applicable.</li><li class="text-sm leading-relaxed text-gray-600">Flag duplicate identities, claims outside mapped territories and unusual scan speed.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Keep a clear audit trail</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Record overrides, blocked edits, limit breaches and tier changes.</li><li class="text-sm leading-relaxed text-gray-600">Keep the user, campaign, timestamp and reason against each recorded action.</li><li class="text-sm leading-relaxed text-gray-600">Calculate earnings as data arrives.</li><li class="text-sm leading-relaxed text-gray-600">Pay approved amounts by bank transfer, UPI or voucher.</li></ul></article></div></div></div><div class="feature-panel hidden" data-panel="rewards"><div class="rounded-2xl bg-white p-6 shadow-sm md:p-8"><div class="max-w-3xl"><h3 class="text-xl font-bold text-navy md:text-2xl">Reward partners and keep them involved</h3><p class="mt-3 text-sm leading-relaxed text-gray-600">Offer practical reward choices and keep partners informed about schemes, targets and achievements.</p></div><div class="mt-6 grid gap-4 sm:grid-cols-2"><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Reward choices</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Points are worth one rupee by default.</li><li class="text-sm leading-relaxed text-gray-600">Allow cash to a verified bank account or UPI after KYC.</li><li class="text-sm leading-relaxed text-gray-600">Offer gift vouchers across retail, travel, food and electronics.</li><li class="text-sm leading-relaxed text-gray-600">Include merchandise as a reward option.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Recognition and achievements</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Share peer and manager recognition posts.</li><li class="text-sm leading-relaxed text-gray-600">Issue formal achievement certificates with or without reward points.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Regular partner communication</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Send target alerts and scheme announcements.</li><li class="text-sm leading-relaxed text-gray-600">Share points statements through WhatsApp and SMS in the partner’s language.</li></ul></article></div></div></div><div class="feature-panel hidden" data-panel="insights"><div class="rounded-2xl bg-white p-6 shadow-sm md:p-8"><div class="max-w-3xl"><h3 class="text-xl font-bold text-navy md:text-2xl">See programme performance and partner progress</h3><p class="mt-3 text-sm leading-relaxed text-gray-600">Give programme managers an overview through a web dashboard, while partners can check their own targets and earnings in the mobile app on iOS and Android.</p></div><div class="mt-6 grid gap-4 sm:grid-cols-2"><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Programme dashboard</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Give programme managers a web dashboard to review programme activity and performance.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Partner app visibility</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Let partners check their own targets and earnings in the mobile app on iOS and Android.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Points tracking</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Track points allocated, distributed, redeemed and expired.</li><li class="text-sm leading-relaxed text-gray-600">Review points by campaign and month.</li></ul></article><article class="rounded-xl border border-gray-200 bg-white p-5"><h4 class="text-base font-semibold leading-snug text-navy">Targets and field action</h4><ul class="mt-3 list-disc space-y-2 pl-5 marker:text-brand"><li class="text-sm leading-relaxed text-gray-600">Show partner achievement through target meters, scorecards and progress bars.</li><li class="text-sm leading-relaxed text-gray-600">Give managers a visit list of retailers who are short of a slab, helping them close the gap during a visit.</li></ul></article></div></div></div></div> </div> </div> </div> </section> <section class="py-6 md:py-8 scroll-mt-28 lg:scroll-mt-20 bg-white" id="results"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">Results</p> <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
+  Proven Results Across Loyalty Programs
+  </h2> <!-- The "Figures as of March 2026." line that sat here was removed on
+             request. It was the only thing dating the figures below. --> <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"> <div class="rounded-lg border border-gray-200 bg-white p-6 anim-fade-up" data-anim-delay="150"> <div class="text-2xl font-bold leading-tight text-navy">30% to 80%</div> <div class="mt-2 text-sm font-bold text-navy">Growth in Active Retailers</div> <div class="mt-0.5 text-[13px] text-gray-500">FMCG brand</div> <p class="mt-3 text-[13.5px] text-gray-600">Intuitive and easy interface for self-onboarding and registrations via sales teams.</p> </div><div class="rounded-lg border border-gray-200 bg-white p-6 anim-fade-up" data-anim-delay="200"> <div class="text-2xl font-bold leading-tight text-navy">65 Days to 5 Days</div> <div class="mt-2 text-sm font-bold text-navy">Time</div> <div class="mt-0.5 text-[13px] text-gray-500">Retail brand</div> <p class="mt-3 text-[13.5px] text-gray-600">Real-time calculation and approval on the platform replaced the monthly spreadsheet.</p> </div><div class="rounded-lg border border-gray-200 bg-white p-6 anim-fade-up" data-anim-delay="250"> <div class="text-2xl font-bold leading-tight text-navy">13 Years</div> <div class="mt-2 text-sm font-bold text-navy">Expansion from one successful program to three different programs over thirteen years</div> <div class="mt-0.5 text-[13px] text-gray-500">Lubricants brand</div> <p class="mt-3 text-[13.5px] text-gray-600">Each program has a separate identity, set of rules, hierarchy and flexible campaign structure, all managed on the same platform.</p> </div> </div> <!-- The G2 reviews badge sat here briefly, moved down from the hero,
+             and was removed from this page entirely on request. It is still
+             live on /retail/, /about-us/ and /electrician-loyalty-program/. --> <!-- Clients, formerly its own section (S06). Merged in here because both
+             blocks do the same job, which is evidence that the programs run and
+             who they run for. The client strip is now subordinate to the Results
+             heading rather than competing with it, so the H2 it used to carry is
+             an H3. IMG 03 in the mock: a greyscale logo strip, rendered as a
+             CSS-only marquee with the list drawn twice so the track slides
+             exactly -50% and the loop has no seam. No library, no JavaScript.
+             The duplicate set is aria-hidden so a screen reader hears each
+             client once. --> <div class="mt-6 border-t border-gray-200 pt-6"> <h3 class="text-sm font-bold text-navy anim-fade-up" data-anim-delay="300">
+  Brands served by GRG India
+  </h3> <div aria-label="Brands running channel loyalty programs on My Incentives" class="logo-marquee mt-6 anim-fade-up" data-anim-delay="350" role="group"> <div class="logo-track"> <ul class="flex shrink-0 items-center gap-12 pr-12 pl-12">
+              {clientLogos.map((logo) => (
+                <li class="shrink-0">
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    width={logo.w}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
+                    style="height:40px;width:auto"
+                    class="h-10 w-auto object-contain grayscale opacity-70 transition duration-300 hover:grayscale-0 hover:opacity-100"
                   />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label for="channel-company" class="block text-sm font-medium text-gray-700 mb-1">
-                Company <span class="text-red-400">*</span>
-              </label>
-              <input
-                type="text"
-                id="channel-company"
-                name="company"
-                required
-                placeholder="Your company"
-                class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors"
-              />
-            </div>
-
-            <div>
-              <label for="channel-partners" class="block text-sm font-medium text-gray-700 mb-1">
-                Number of channel partners <span class="text-red-400">*</span>
-              </label>
-              <select
-                id="channel-partners"
-                name="partner-count"
-                required
-                class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors bg-white"
-              >
-                <option value="" disabled selected>Select number of partners</option>
-                <option value="Under 100">Under 100</option>
-                <option value="100-500">100 to 500</option>
-                <option value="500-2000">500 to 2000</option>
-                <option value="2000+">2000+</option>
-              </select>
-            </div>
-
-            <!-- Optional message. The submit handler already posted a
-                 `message` field to /api/contact carrying a fixed string, so
-                 this replaces that string with whatever is typed and falls
-                 back to it when the box is left empty. No API change needed.
-
-                 Not required: every extra required field costs leads, and
-                 nothing here is needed to qualify an enquiry. -->
-            <div>
-              <label for="channel-message" class="block text-sm font-medium text-gray-700 mb-1">
-                Message <span class="font-normal text-gray-400">(optional)</span>
-              </label>
-              <textarea
-                id="channel-message"
-                name="message"
-                rows="3"
-                maxlength="1000"
-                placeholder="Tell us about your channel, or anything you would like covered on the call."
-                class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors resize-y"
-              ></textarea>
-            </div>
-
-            <button
-              type="submit"
-              id="channel-submit"
-              class="w-full bg-brand text-white font-semibold py-3 rounded-lg hover:bg-brand-dark transition-colors"
-            >
-              Schedule a demo
-            </button>
-            <p id="channel-status" class="hidden text-sm text-center mt-2"></p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQs — after Next step, as asked. Collapsed accordion: semantic
-       buttons with aria-expanded and aria-controls, the panel height animated
-       with grid-template-rows so it can go from nothing to its natural height
-       without a hard-coded max-height. Every answer is in the DOM on load, so
-       the FAQPage schema and the visible text match exactly. -->
-  <section class="py-6 md:py-8 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">FAQs</p>
-      <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
-        Frequently asked questions
-      </h2>
-      <p class="mt-4 text-lg text-gray-600 max-w-3xl anim-fade-up" data-anim-delay="100">
-        What a channel loyalty program is, how it is run and how partners are paid.
-      </p>
-
-      <!-- Master toggle. The whole FAQ block stays shut until the visitor
-           asks for it, so the section costs a heading and one button rather
-           than eleven open questions.
-
-           Every answer is still in the DOM on load and only hidden with CSS,
-           so the FAQPage structured data and the text a crawler reads are
-           unaffected by the toggle.
-
-           It is a real <button> with aria-expanded and aria-controls, so it
-           is reachable by keyboard and announces its state. The count comes
-           from faqs.length, so it cannot drift from the number of questions
-           actually rendered. -->
-      <button
-        type="button"
-        id="faq-section-trigger"
-        aria-controls="faq-section-panel"
-        aria-expanded="false"
-        class="faq-section-toggle mt-8 inline-flex items-center gap-2 rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-gray-400 hover:bg-gray-50 anim-fade-up"
-        data-anim-delay="150"
-      >
-        <span class="faq-section-label">View all {faqs.length} questions</span>
-        <svg
-          class="faq-section-icon h-4 w-4 shrink-0 text-brand transition-transform duration-200"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-
-      <div id="faq-section-panel" class="faq-section-panel" data-open="false">
-      <div id="channel-faq" class="mt-8 border-t border-gray-200">
-        {
-          faqs.map((f, i) => (
-            <div class="border-b border-gray-200">
-              <h3 class="m-0">
-                <button
-                  type="button"
-                  id={`faq-trigger-${i}`}
-                  aria-controls={`faq-panel-${i}`}
-                  aria-expanded="false"
-                  class="faq-trigger w-full flex items-start justify-between gap-6 py-5 text-left cursor-pointer group"
-                >
-                  <span class="text-base md:text-lg font-bold text-navy leading-snug group-hover:text-brand transition-colors">
-                    {f.q}
-                  </span>
-                  <svg
-                    class="faq-icon mt-1 w-5 h-5 shrink-0 text-brand transition-transform duration-200"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
+                </li>
+              ))}
+            </ul><ul aria-hidden="true" class="flex shrink-0 items-center gap-12 pr-12 pl-12">
+              {clientLogos.map((logo) => (
+                <li class="shrink-0">
+                  <img
+                    src={logo.src}
+                    alt=""
+                    width={logo.w}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
+                    style="height:40px;width:auto"
+                    class="h-10 w-auto object-contain grayscale opacity-70 transition duration-300 hover:grayscale-0 hover:opacity-100"
+                  />
+                </li>
+              ))}
+            </ul> </div> </div> </div> </div> </section> <section class="py-6 md:py-8 bg-[#f8f8f8] scroll-mt-28 lg:scroll-mt-20" id="next-step"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start"> <div> <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">
+  Next step
+  </p> <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
+  A walkthrough of a channel loyalty program for your channel
+  </h2> <p class="mt-6 text-lg text-gray-600 anim-fade-up" data-anim-delay="100">
+  Tell us the channel and the number of partners. We will show how the program would be set
+              up for it.
+  </p> <p class="mt-4 text-sm text-gray-500 anim-fade-up" data-anim-delay="150">
+  The call takes twenty minutes and includes a screen share.
+  </p> <p class="mt-2 text-sm text-gray-500 anim-fade-up" data-anim-delay="200">
+  Or write to <a class="text-brand hover:underline" href="mailto:contactus@grgindia.in">contactus@grgindia.in</a> </p> </div> <!-- The mock specifies Name, Work email and Company only. Phone and the
+               partner count are added back because api/contact.js rejects any
+               submission missing them (line 62 returns a 400), so the three-field
+               form as drawn would fail on every send. --> <div class="relative rounded-xl border border-gray-200 bg-white p-6 sm:p-6 anim-fade-up" data-anim-delay="150"> <form class="space-y-5" id="channel-form"> <!-- Honeypot — hidden from real users, bots auto-fill it --> <div aria-hidden="true" class="absolute opacity-0 top-0 left-0 h-0 w-0 -z-10"> <label for="channel-website">Website</label> <input autocomplete="off" id="channel-website" name="website" tabindex="-1" type="text"/> </div> <div> <label class="block text-sm font-medium text-gray-700 mb-1" for="channel-name">
+  Name <span class="text-red-400">*</span> </label> <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors" id="channel-name" name="name" placeholder="Your name" required="" type="text"/> </div> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> <div> <label class="block text-sm font-medium text-gray-700 mb-1" for="channel-email">
+  Work email <span class="text-red-400">*</span> </label> <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors" id="channel-email" name="work-email" placeholder="you@company.com" required="" type="email"/> </div> <div> <label class="block text-sm font-medium text-gray-700 mb-1" for="channel-phone">
+  Phone Number <span class="text-red-400">*</span> </label> <div class="flex"> <span class="inline-flex items-center px-3 text-sm text-gray-600 bg-gray-100 border border-r-0 border-gray-300 rounded-l-lg">+91</span> <input class="w-full border border-gray-300 rounded-r-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors" id="channel-phone" maxlength="10" name="phone" pattern="[0-9]{10}" placeholder="XXXXX XXXXX" required="" title="Enter 10-digit mobile number" type="tel"/> </div> </div> </div> <div> <label class="block text-sm font-medium text-gray-700 mb-1" for="channel-company">
+  Company <span class="text-red-400">*</span> </label> <input class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors" id="channel-company" name="company" placeholder="Your company" required="" type="text"/> </div> <div> <label class="block text-sm font-medium text-gray-700 mb-1" for="channel-partners">
+  Number of channel partners <span class="text-red-400">*</span> </label> <select class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors bg-white" id="channel-partners" name="partner-count" required=""> <option disabled="" selected="" value="">Select number of partners</option> <option value="Under 100">Under 100</option> <option value="100-500">100 to 500</option> <option value="500-2000">500 to 2000</option> <option value="2000+">2000+</option> </select> </div> <!-- Optional. The submit handler already sent a `message` field to
+                   /api/contact with a fixed string; this replaces that string
+                   with whatever is typed here, and falls back to it when the box
+                   is left empty, so an empty box never sends a blank message.
+                   Not required, because every extra required field costs leads. --> <div> <label class="block text-sm font-medium text-gray-700 mb-1" for="channel-message">
+  Message <span class="font-normal text-gray-400">(optional)</span> </label> <textarea class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:border-brand focus:ring-1 focus:ring-brand outline-none transition-colors resize-y" id="channel-message" maxlength="1000" name="message" placeholder="Tell us about your channel, or anything you would like covered on the call." rows="3"></textarea> </div> <button class="w-full bg-brand text-white font-semibold py-3 rounded-lg hover:bg-brand-dark transition-colors" id="channel-submit" type="submit">
+  Book a demo
+  </button> <p class="hidden text-sm text-center mt-2" id="channel-status"></p> </form> </div> </div> </div> </section> <section class="py-6 md:py-8 scroll-mt-28 lg:scroll-mt-20 bg-white" id="faq"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <!-- Centred section header. The heading is a plain H2 again rather than
+             a giant clickable bar: the control is the discreet button below it,
+             which is the pattern enterprise sites use. The questions stay behind
+             the click, so nothing opens until the visitor asks for it.
+             Everything inside the panel has had anim-fade-up removed on purpose.
+             That class sets opacity:0 until an IntersectionObserver adds
+             .is-visible, and a collapsed panel has no rendered height, so the
+             observer never fires and the section would open to invisible text. --> <!-- Left-aligned, matching the FAQ sections on /solar/ and
+             /electrician-loyalty-program/ class for class: same eyebrow, same
+             text-3xl md:text-4xl heading, same text-lg max-w-3xl lede. It was
+             centred, which made it the only centred section on this page and
+             the only centred FAQ on the site. --> <p class="text-xs font-bold tracking-[0.14em] uppercase text-brand anim-fade-up">FAQs</p> <h2 class="mt-4 text-3xl md:text-4xl font-bold text-navy anim-fade-up" data-anim-delay="50">
+  Frequently asked questions
+  </h2> <p class="mt-4 text-lg text-gray-600 max-w-3xl anim-fade-up" data-anim-delay="100">
+  What a channel loyalty program is, how it is run and how partners are paid.
+  </p> <button aria-controls="faq-section-panel" aria-expanded="false" class="faq-section-trigger mt-6 inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-navy anim-fade-up" data-anim-delay="150" id="faq-section-trigger" type="button"> <span class="faq-section-label">View all 9 questions</span> <svg aria-hidden="true" class="faq-section-icon w-4 h-4 shrink-0 text-brand transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"> <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </button> <div aria-labelledby="faq-section-trigger" class="faq-panel" data-open="false" id="faq-section-panel" role="region"> <div class="faq-panel-inner"> <!-- Answers stay left-aligned inside a measured column. Centred body
+                 text is unreadable past a line or two, so only the header above
+                 is centred. --> <div class="mt-10 border-t border-gray-200" id="channel-faq"> {faqs.map((faq, i) => (
+              <div class="border-b border-gray-200">
+                <h3 class="m-0">
+                  <button
+                    type="button"
+                    id={`faq-trigger-${i}`}
+                    aria-controls={`faq-panel-${i}`}
+                    aria-expanded="false"
+                    class="faq-trigger w-full flex items-start justify-between gap-5 py-5 text-left cursor-pointer group"
                   >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-              </h3>
-              <div
-                id={`faq-panel-${i}`}
-                role="region"
-                aria-labelledby={`faq-trigger-${i}`}
-                class="faq-panel"
-                data-open="false"
-              >
-                <div class="faq-panel-inner">
-                  <div class="pb-5">
-                    <p class="pr-10 text-[15px] leading-relaxed text-gray-600">{f.a}</p>
-                    {f.source && (
-                      <p class="mt-2.5 pr-10 text-[13px] leading-relaxed text-gray-500">
-                        Source:{' '}
-                        <a
-                          href={f.source.href}
-                          target="_blank"
-                          rel="noopener"
-                          class="text-brand underline underline-offset-2 hover:no-underline"
-                        >
-                          {f.source.label}
-                        </a>
-                      </p>
-                    )}
+                    <span class="text-base md:text-lg font-bold text-navy leading-snug group-hover:text-brand transition-colors">{faq.q}</span>
+                    <svg aria-hidden="true" class="faq-icon mt-1 w-5 h-5 shrink-0 text-brand transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </button>
+                </h3>
+                <div id={`faq-panel-${i}`} aria-labelledby={`faq-trigger-${i}`} class="faq-panel" data-open="false" role="region">
+                  <div class="faq-panel-inner">
+                    <div class="pb-5">
+                      {faq.a.map((para) => (
+                        <p class="pr-10 text-[15px] leading-relaxed text-gray-600">{para}</p>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))
-        }
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Floating call to action, phones and desktop. The page runs long and has
-       one button in the hero with the form near the foot, so without this a
-       visitor convinced halfway down has to scroll to act.
-
-       Last in the document on purpose: a fixed element placed early is the
-       first thing a keyboard user tabs into, which is intrusive on a page
-       they have not read yet.
-
-       It hides itself while the form is on screen. A floating "Book a demo"
-       pointing at a form you are already looking at is noise, and worse, it
-       covers the last field. -->
-  <a
-    id="floating-cta"
-    href="#next-step"
-    class="fixed right-4 z-40 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:bg-brand-dark sm:right-6 sm:py-2.5"
-  >
-    Book a demo
-    <span aria-hidden="true">&#8595;</span>
-  </a>
-
-  <style>
-    /* env(safe-area-inset-bottom) keeps the button clear of the iPhone home
-       indicator, where a control flush to the bottom edge is hard to hit and
-       can sit under the system gesture bar. */
-    #floating-cta {
-      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    }
-    @media (min-width: 640px) {
-      #floating-cta {
-        bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-      }
-    }
-    /* Hidden while the form is in view. pointer-events none so it cannot be
-       clicked during the fade, and translate keeps it out of the way. */
-    #floating-cta[data-hidden='true'] {
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(0.75rem);
-      pointer-events: none;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #floating-cta {
-        transition: none;
-      }
-    }
-
-    /* The master panel wrapping the whole FAQ list. Same grid-rows technique
-       as the individual answers, so it opens to its natural height with no
-       hard-coded max-height to outgrow. */
-    .faq-section-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      visibility: hidden;
-      transition: grid-template-rows 0.3s ease, visibility 0.3s;
-    }
-    .faq-section-panel[data-open='true'] {
-      grid-template-rows: 1fr;
-      visibility: visible;
-    }
-    /* min-height: 0 lets the inner track actually collapse; without it the
-       child's content height wins and the panel never closes. overflow
-       hidden stops a half-collapsed answer spilling out mid-transition. */
-    .faq-section-panel > #channel-faq {
-      overflow: hidden;
-      min-height: 0;
-    }
-    .faq-section-toggle[aria-expanded='true'] .faq-section-icon {
-      transform: rotate(180deg);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .faq-section-panel,
-      .faq-section-icon {
-        transition: none;
-      }
-    }
-
-    /* Height animation via grid-template-rows so the panel can transition from
-       nothing to its natural height without hard-coding a max-height.
-       visibility keeps collapsed answers out of the accessibility tree. */
-    .faq-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      visibility: hidden;
-      transition: grid-template-rows 0.28s ease, visibility 0.28s;
-    }
-    .faq-panel[data-open='true'] {
-      grid-template-rows: 1fr;
-      visibility: visible;
-    }
-    .faq-panel-inner {
-      overflow: hidden;
-    }
-    .faq-trigger[aria-expanded='true'] .faq-icon {
-      transform: rotate(180deg);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .faq-panel,
-      .faq-icon {
-        transition: none;
-      }
-    }
-
-    /* Client logo marquee. The track holds two identical copies of the list,
-       so translating it by exactly -50% puts copy two where copy one started
-       and the loop never shows a seam. */
-    .logo-marquee {
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 6rem,
-        black calc(100% - 6rem),
-        transparent
-      );
-      mask-image: linear-gradient(
-        to right,
-        transparent,
-        black 6rem,
-        black calc(100% - 6rem),
-        transparent
-      );
-    }
-    .logo-track {
-      display: flex;
-      width: max-content;
-      animation: logo-marquee 45s linear infinite;
-    }
-    .logo-marquee:hover .logo-track,
-    .logo-marquee:focus-within .logo-track {
-      animation-play-state: paused;
-    }
-    @keyframes logo-marquee {
-      from {
-        transform: translateX(0);
-      }
-      to {
-        transform: translateX(-50%);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .logo-track {
-        animation: none;
-      }
-      .logo-marquee {
-        overflow-x: auto;
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-    }
-  </style>
-
-  <script>
-    // Floating CTA: hide it while the form section is on screen, show it
-    // otherwise. Degrades safely, with no JavaScript the button simply stays
-    // visible, which is the correct fallback rather than the opposite.
-    (() => {
-      const cta = document.getElementById('floating-cta');
-      const form = document.getElementById('next-step');
-      if (!cta || !form) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            cta.setAttribute('data-hidden', String(e.isIntersecting));
-          });
-        },
-        // A sliver of the form counts as in view, because by the time it is
-        // partly on screen the button is already redundant.
-        { threshold: 0.12 }
-      );
-      observer.observe(form);
-    })();
-  </script>
-
-  <script>
-    // Master toggle for the whole FAQ block. Separate from the per-question
-    // accordion below so the two cannot interfere: this one only opens and
-    // closes the outer panel, and the label swaps between "View all N
-    // questions" and "Hide questions".
-    (() => {
-      const btn = document.getElementById('faq-section-trigger');
-      const panel = document.getElementById('faq-section-panel');
-      const label = btn?.querySelector('.faq-section-label');
-      if (!btn || !panel || !label) return;
-
-      const openText = label.textContent || '';
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', String(open));
-        panel.setAttribute('data-open', String(open));
-        label.textContent = open ? 'Hide questions' : openText;
-      });
-    })();
-  </script>
-
-  <script>
-    (() => {
-      const root = document.getElementById('channel-faq');
-      if (!root) return;
-      const triggers = Array.from(root.querySelectorAll('.faq-trigger'));
-
-      const setOpen = (btn: Element, open: boolean) => {
-        btn.setAttribute('aria-expanded', String(open));
-        const id = btn.getAttribute('aria-controls');
-        const panel = id ? document.getElementById(id) : null;
-        panel?.setAttribute('data-open', String(open));
-      };
-
-      triggers.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const wasOpen = btn.getAttribute('aria-expanded') === 'true';
-          // Only one answer open at a time.
-          triggers.forEach((other) => setOpen(other, false));
-          if (!wasOpen) setOpen(btn, true);
-        });
-
-        btn.addEventListener('keydown', (e) => {
-          const ev = e as KeyboardEvent;
-          if (ev.key === 'Escape') {
-            setOpen(btn, false);
-            (btn as HTMLButtonElement).focus();
-          }
-        });
-      });
-    })();
-  </script>
+            ))} </div> </div> </div> </section> <script type="module">(()=>{const n=Array.from(document.querySelectorAll("a[data-section-link]"));if(!n.length)return;const i=Array.from(new Set(n.map(e=>e.dataset.sectionLink||""))).map(e=>document.getElementById(e)).filter(e=>e!==null);if(!i.length)return;const o=e=>{n.forEach(t=>{e&&t.dataset.sectionLink===e?t.setAttribute("aria-current","true"):t.removeAttribute("aria-current")})},s=new Set,a=new IntersectionObserver(e=>{e.forEach(r=>{r.isIntersecting?s.add(r.target.id):s.delete(r.target.id)});const t=i.find(r=>s.has(r.id));o(t?t.id:null)},{rootMargin:"-120px 0px -55% 0px",threshold:0});i.forEach(e=>a.observe(e))})();</script> <script type="module">(()=>{const n=document.getElementById("faq-section-trigger"),r=document.getElementById("faq-section-panel"),a=n?.querySelector(".faq-section-label"),e=a?.textContent??"";n&&r&&n.addEventListener("click",()=>{const t=n.getAttribute("aria-expanded")!=="true";n.setAttribute("aria-expanded",String(t)),r.setAttribute("data-open",String(t)),a&&(a.textContent=t?"Hide questions":e)})})();(()=>{const n=document.getElementById("channel-faq");if(!n)return;const r=Array.from(n.querySelectorAll(".faq-trigger")),a=(e,t)=>{e.setAttribute("aria-expanded",String(t));const o=e.getAttribute("aria-controls");(o?document.getElementById(o):null)?.setAttribute("data-open",String(t))};r.forEach(e=>{e.addEventListener("click",()=>{const t=e.getAttribute("aria-expanded")==="true";r.forEach(o=>a(o,!1)),t||a(e,!0)}),e.addEventListener("keydown",t=>{t.key==="Escape"&&(a(e,!1),e.focus())})})})();</script> <script type="module">document.addEventListener("DOMContentLoaded",()=>{const s=document.querySelectorAll(".feature-tab"),d=document.querySelectorAll(".feature-panel");if(!s.length)return;const l=["border-brand","text-navy","font-semibold","bg-brand/5"],b=["border-transparent","text-gray-500","font-medium","hover:text-navy","hover:bg-gray-50"],y=["bg-brand","text-white","shadow-md"],f=["bg-white","text-navy","border","border-gray-200"],o=a=>a.closest(".border-l-2")!==null;s.forEach(a=>{a.addEventListener("click",()=>{const n=a.getAttribute("data-tab");s.forEach(e=>{const t=e.getAttribute("data-tab")===n;e.setAttribute("aria-selected",String(t));const c=o(e)?l:y,i=o(e)?b:f;(t?i:c).forEach(r=>e.classList.remove(r)),(t?c:i).forEach(r=>e.classList.add(r))}),d.forEach(e=>{const t=e;t.getAttribute("data-panel")===n?(t.classList.remove("hidden"),t.style.opacity="0",t.style.transform="translateY(8px)",requestAnimationFrame(()=>{t.style.transition="opacity 0.3s ease-out, transform 0.3s ease-out",t.style.opacity="1",t.style.transform="translateY(0)"})):(t.classList.add("hidden"),t.style.opacity="0",t.style.transform="translateY(8px)")})})})});</script> 
 
   <script>
     const form = document.getElementById('channel-form') as HTMLFormElement | null;
@@ -1132,8 +335,8 @@ const jsonLd = {
     const status = document.getElementById('channel-status');
     // Must match the submit button's own text. It is restored after a failed
     // submit, so a mismatch would silently relabel the button in front of the
-    // visitor.
-    const LABEL = 'Schedule a demo';
+    // visitor. The V1 design renames this button, so the label moved with it.
+    const LABEL = 'Book a demo';
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1198,4 +401,9 @@ const jsonLd = {
       btn.textContent = LABEL;
     });
   </script>
+
+<style>
+.section-chips{scrollbar-width:none;-ms-overflow-style:none}.section-chips::-webkit-scrollbar{display:none}.mobile-cta{bottom:calc(1rem + env(safe-area-inset-bottom,0px))}.rail-link[aria-current=true]{background:var(--color-brand);border-color:var(--color-brand);color:#fff}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}.pillar-card{box-shadow:0 1px 2px #0f1f3d0a;display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}@media(scripting:enabled){.pillar-card.anim-fade-up{opacity:0;transform:translateY(20px)}.pillar-card.anim-fade-up.is-visible{opacity:1;transform:translateY(0)}}.pillar-card.anim-fade-up{transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1),translate .2s ease-out,box-shadow .2s ease-out,border-color .2s ease-out}.pillar-card:hover{translate:0 -4px;border-color:var(--color-gray-300);box-shadow:0 12px 24px -12px #0f1f3d2e}@media(prefers-reduced-motion:reduce){.pillar-card.anim-fade-up,.pillar-card.anim-fade-up.is-visible{opacity:1;transform:none;transition:none}.pillar-card:hover{translate:none}}.faq-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ease,visibility .28s}.faq-panel[data-open=true]{grid-template-rows:1fr;visibility:visible}.faq-panel-inner{overflow:hidden}.faq-trigger[aria-expanded=true] .faq-icon,.faq-section-trigger[aria-expanded=true] .faq-section-icon{transform:rotate(180deg)}@media(prefers-reduced-motion:reduce){.faq-panel,.faq-icon,.faq-section-icon{transition:none}}.logo-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 6rem,black calc(100% - 6rem),transparent);mask-image:linear-gradient(to right,transparent,black 6rem,black calc(100% - 6rem),transparent)}.logo-track{display:flex;width:max-content;animation:logo-marquee 45s linear infinite}.logo-marquee:hover .logo-track,.logo-marquee:focus-within .logo-track{animation-play-state:paused}@keyframes logo-marquee{0%{transform:translate(0)}to{transform:translate(-50%)}}@media(prefers-reduced-motion:reduce){.logo-track{animation:none}.logo-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+
+</style>
 </Layout>
